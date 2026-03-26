@@ -1,0 +1,45 @@
+<main class="app-container">
+  <div class="control-panel">
+    <h1>Root Growth Visualizer</h1>
+    <p>Watch the plant root scale based on your depth input.</p>
+    
+    <div class="input-group">
+      <label for="depthInput">Root Depth (cm)</label>
+      <input 
+        id="depthInput" 
+        type="number" 
+        [(ngModel)]="rootDepthInput" 
+        min="0"
+        max="1000"
+        placeholder="e.g. 10"
+        class="styled-input"
+      />
+      
+      <input 
+        type="range" 
+        [(ngModel)]="rootDepthInput" 
+        min="0" 
+        max="120" 
+        class="styled-slider"
+      />
+    </div>
+  </div>
+
+  <div class="visualization-area">
+    <div class="ground">
+      <div class="plant-sprout">🌱</div>
+      <div class="surface-line"></div>
+    </div>
+    
+    <div class="soil">
+      <div class="root-wrapper">
+        <img 
+          src="assets/root.png" 
+          alt="Scaled Root" 
+          class="root-img"
+          [ngStyle]="rootStyle"
+        />
+      </div>
+    </div>
+  </div>
+</main>
